@@ -1,7 +1,14 @@
 # Dexmond Cookbook
 
+[![npm @dexmond/sdk](https://img.shields.io/npm/v/@dexmond/sdk?label=%40dexmond%2Fsdk&color=00b8cc)](https://www.npmjs.com/package/@dexmond/sdk)
+[![npm @dexmond/mcp-server](https://img.shields.io/npm/v/@dexmond/mcp-server?label=%40dexmond%2Fmcp-server&color=00b8cc)](https://www.npmjs.com/package/@dexmond/mcp-server)
+[![PyPI dexmond-sdk](https://img.shields.io/pypi/v/dexmond-sdk?label=dexmond-sdk&color=10d98b)](https://pypi.org/project/dexmond-sdk/)
+[![Cookbook CI](https://github.com/Dexmond-Technologies/dexmond-cookbook/actions/workflows/ci.yml/badge.svg)](https://github.com/Dexmond-Technologies/dexmond-cookbook/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Runnable, zero-dependency Node.js, Python, CLI, MCP, and GitHub Actions recipes for the **[Dexmond Commercial API Platform v3.2](https://dexmond.com/api-docs.html)** — 41 metered security, AI guardrail, EU compliance, DevSecOps, cryptography, and analytics operations behind **one EU-hosted API key** (Ireland, CRO 821095).
 
+- **Official SDKs & MCP Server:** [`npm install @dexmond/sdk`](https://www.npmjs.com/package/@dexmond/sdk) · [`npx -y @dexmond/mcp-server`](https://www.npmjs.com/package/@dexmond/mcp-server) · [`pip install dexmond-sdk`](https://pypi.org/project/dexmond-sdk/) · [Source Monorepo](https://github.com/Dexmond-Technologies/dexmond-sdk)
 - **Try in 5 seconds (zero signup):** Most recipes support `--demo` out of the box using the live sandbox at `https://dexmond.com/api/demo.php`.
 - **Start free in production:** Every verified signup at **[dexmond.com/register.php](https://dexmond.com/register.php)** automatically receives **250 free starter credits** (redeem promo code `DEXMOND2026` in Billing for **+500 extra credits**; `1,000 credits = €1.00`, zero mandatory seat minimums).
 - **Zero payload persistence:** Shield DLP, Prompt Guard, SQL-Alpha, Agent Law, CypherNight, and MIE/APK inspection process payloads strictly in memory.
