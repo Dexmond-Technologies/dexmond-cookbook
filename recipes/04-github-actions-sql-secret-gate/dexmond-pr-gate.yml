@@ -1,0 +1,19 @@
+name: Dexmond SQL & Secret PR Gate
+
+on:
+  pull_request:
+    paths:
+      - 'sql/**'
+      - 'migrations/**'
+
+jobs:
+  dexmond_gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Dexmond-Technologies/DEXMONDWEBSiTE/actions/dexmond-gate@main
+        with:
+          api-key: ${{ secrets.DEXMOND_API_KEY }}
+          mode: 'both'
+          target-path: 'sql'
+          max-risk-score: '40'

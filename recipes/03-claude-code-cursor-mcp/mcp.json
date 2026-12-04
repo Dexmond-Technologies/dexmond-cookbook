@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "dexmond": {
+      "command": "npx",
+      "args": ["-y", "@dexmond/mcp-server"],
+      "env": {
+        "DEXMOND_API_KEY": "dx_live_YOUR_KEY"
+      }
+    }
+  }
+}
