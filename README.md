@@ -51,9 +51,13 @@ node recipes/01-llm-prompt-injection-firewall/firewall.mjs
 | 05 | [EU GDPR & EU AI Act CI Compliance Check](recipes/05-eu-gdpr-ai-act-compliance-ci/) | `law.gdpr_screen`, `law.contract_risk` | Node.js | Yes | [GDPR Screener](https://dexmond.com/free-tools/gdpr-ai-act-checker.html) |
 | 06 | [Android APK Static Audit & Batch Hashing](recipes/06-android-apk-static-security/) | `prolab.apk_inspect`, `mie.hash_batch` | Node.js + CLI | — | [APK Blueprint](https://dexmond.com/use-cases/android-apk-static-security-api.html) |
 | 07 | [CypherNight AES-256-GCM & Ed25519 Crypto](recipes/07-cyphernight-aes-ed25519-crypto/) | `cyphernight.encrypt`, `decrypt`, `sign` | Python | — | [API Explorer](https://dexmond.com/api-docs.html) |
-| 08 | [Sentinel 2.0 Firewall Policy Compiler](recipes/08-sentinel-firewall-policy-compiler/) | `sentinel.policy_compile` | Node.js | Yes | [Live Sandbox](https://dexmond.com/pricing.html) |
+| 08 | [Sentinel 2.0 Firewall Policy Compiler](recipes/08-sentinel-firewall-policy-compiler/) | `sentinel.policy_compile` | Node.js | Yes | [Firewall Compiler](https://dexmond.com/free-tools/firewall-policy-compiler.html) |
 | 09 | [Project Elysium LEO Orbital Decay Physics](recipes/09-elysium-orbital-decay-forecast/) | `elysium.decay_forecast` | Python | Yes | [Live Sandbox](https://dexmond.com/pricing.html) |
 | 10 | [Analysis-Only Market Odds & Kelly Math](recipes/10-analysis-only-market-odds/) | `polyclaw.analyze`, `intellidex.analyze` | Node.js | Yes | [Live Sandbox](https://dexmond.com/pricing.html) |
+| 11 | [Express, Next.js & Vercel AI SDK Middleware](recipes/11-express-nextjs-vercel-ai-middleware/) | `@dexmond/sdk/middleware` (`3.3.0+`) | Node.js / TS | Yes | [Integrations Hub](https://dexmond.com/integrations.html#sec-middleware) |
+| 12 | [FastAPI ASGI & `@dexmond_shield` Decorator](recipes/12-fastapi-asgi-langchain-shield/) | `dexmond.middleware` (`3.3.0+`) | Python | Yes | [Integrations Hub](https://dexmond.com/integrations.html#sec-middleware) |
+| 13 | [MCP Server v2.1.0 Slash Prompts & Resources](recipes/13-mcp-v2-slash-prompts-and-resources/) | `@dexmond/mcp-server@2.1.0` | JSON-RPC 2.0 | — | [1-Click Cursor MCP](https://dexmond.com/integrations.html#sec-cursor) |
+| 14 | [GitHub Actions SARIF 2.1.0 Code Scanning Gate](recipes/14-github-actions-sarif-code-scanning/) | `dexmond-gate-action@v1` | YAML / SARIF | Yes | [Marketplace Action](https://github.com/Dexmond-Technologies/dexmond-gate-action) |
 
 > **Important Note on Recipe 10 (`polyclaw.analyze` & `intellidex.analyze`):** Strictly read-only statistical and probability math — zero trade execution and not financial advice.
 

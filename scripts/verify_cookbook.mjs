@@ -51,6 +51,9 @@ const demoRuns = [
   ['node', ['recipes/08-sentinel-firewall-policy-compiler/compile_policy.mjs', '--demo']],
   ['python3', ['recipes/09-elysium-orbital-decay-forecast/decay_forecast.py', '--demo']],
   ['node', ['recipes/10-analysis-only-market-odds/analyze_odds.mjs', '--demo']],
+  ['node', ['recipes/11-express-nextjs-vercel-ai-middleware/middleware_demo.mjs', '--demo']],
+  ['python3', ['recipes/12-fastapi-asgi-langchain-shield/asgi_shield_demo.py', '--demo']],
+  ['node', ['recipes/13-mcp-v2-slash-prompts-and-resources/mcp_client_demo.mjs']],
 ];
 
 for (const [cmd, args] of demoRuns) {

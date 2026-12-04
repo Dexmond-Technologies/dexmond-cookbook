@@ -1,0 +1,31 @@
+# Recipe 14 — GitHub Actions PR Security Gate with SARIF 2.1.0 & Code Scanning
+# Uses standalone Marketplace-ready Action: Dexmond-Technologies/dexmond-gate-action@v1
+name: Dexmond Security Gate (SARIF)
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+  pull-requests: write
+
+jobs:
+  security-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: Dexmond-Technologies/dexmond-gate-action@v1
+        with:
+          api_key: ${{ secrets.DEXMOND_API_KEY }}
+          scan_paths: "src,sql"
+          sarif_output: "dexmond-gate.sarif"
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_findings: "true"
+
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: dexmond-gate.sarif
