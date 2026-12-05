@@ -50,14 +50,14 @@ curl -s -X POST http://127.0.0.1:18765/v1/execute \
 curl -s -X POST http://127.0.0.1:18766/v1/evaluate_flow \
   -H "Authorization: Bearer $SENTINEL_BRIDGE_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"src_ip":"203.0.113.42","dst_port":22,"packet_count":9500,"byte_count":540000,"duration_ms":250}' | jq .
+  -d '{"source_ip":"203.0.113.42","features":{"bytes_sec":540000,"packets_sec":9500,"avg_packet_size":56.8,"syn_fin_ratio":0.98,"protocol":"TCP"}}' | jq .
 
 # 3. Apply confirmed dynamic rule (state_mutating — requires explicit human confirmation)
 curl -s -X POST http://127.0.0.1:18766/v1/enforce/dynamic_rule \
   -H "Authorization: Bearer $SENTINEL_BRIDGE_TOKEN" \
   -H "X-Dexmond-Confirm-Action: true" \
   -H "Content-Type: application/json" \
-  -d '{"ip":"203.0.113.42","action":"drop","ttl":300,"reason":"SSH brute-force burst"}' | jq .
+  -d '{"source_ip":"203.0.113.42","action":"drop","ttl":300}' | jq .
 ```
 
 ## Windows PowerShell Quickstart
