@@ -58,6 +58,7 @@ node recipes/01-llm-prompt-injection-firewall/firewall.mjs
 | 12 | [FastAPI ASGI & `@dexmond_shield` Decorator](recipes/12-fastapi-asgi-langchain-shield/) | `dexmond.middleware` (`3.3.0+`) | Python | Yes | [Integrations Hub](https://dexmond.com/integrations.html#sec-middleware) |
 | 13 | [MCP Server v2.1.0 Slash Prompts & Resources](recipes/13-mcp-v2-slash-prompts-and-resources/) | `@dexmond/mcp-server@2.1.0` | JSON-RPC 2.0 | — | [1-Click Cursor MCP](https://dexmond.com/integrations.html#sec-cursor) |
 | 14 | [GitHub Actions SARIF 2.1.0 Code Scanning Gate](recipes/14-github-actions-sarif-code-scanning/) | `dexmond-gate-action@v1` | YAML / SARIF | Yes | [Marketplace Action](https://github.com/Dexmond-Technologies/dexmond-gate-action) |
+| 15 | [Model-Agnostic Agent Environments (Claude / Gemini / OpenAI)](recipes/15-model-agnostic-agent-environments/) | `/api/v1/modules.php`, `sentinel.policy_compile`, `prolab.apk_inspect` | Node.js + Python | Yes | [Modules Hub](https://dexmond.com/modules.html) |
 
 > **Important Note on Recipe 10 (`polyclaw.analyze` & `intellidex.analyze`):** Strictly read-only statistical and probability math — zero trade execution and not financial advice.
 

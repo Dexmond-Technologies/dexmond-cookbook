@@ -54,6 +54,8 @@ const demoRuns = [
   ['node', ['recipes/11-express-nextjs-vercel-ai-middleware/middleware_demo.mjs', '--demo']],
   ['python3', ['recipes/12-fastapi-asgi-langchain-shield/asgi_shield_demo.py', '--demo']],
   ['node', ['recipes/13-mcp-v2-slash-prompts-and-resources/mcp_client_demo.mjs']],
+  ['node', ['recipes/15-model-agnostic-agent-environments/agent_env_demo.mjs', '--demo']],
+  ['python3', ['recipes/15-model-agnostic-agent-environments/agent_env_demo.py', '--demo']],
 ];
 
 for (const [cmd, args] of demoRuns) {
