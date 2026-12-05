@@ -56,6 +56,7 @@ const demoRuns = [
   ['node', ['recipes/13-mcp-v2-slash-prompts-and-resources/mcp_client_demo.mjs']],
   ['node', ['recipes/15-model-agnostic-agent-environments/agent_env_demo.mjs', '--demo']],
   ['python3', ['recipes/15-model-agnostic-agent-environments/agent_env_demo.py', '--demo']],
+  ['node', ['recipes/16-loopback-edge-bridges-and-powershell/bridge_workflow_demo.mjs', '--demo']],
 ];
 
 const childEnv = {
