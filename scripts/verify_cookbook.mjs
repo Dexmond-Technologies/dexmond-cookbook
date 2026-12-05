@@ -57,6 +57,7 @@ const demoRuns = [
   ['node', ['recipes/15-model-agnostic-agent-environments/agent_env_demo.mjs', '--demo']],
   ['python3', ['recipes/15-model-agnostic-agent-environments/agent_env_demo.py', '--demo']],
   ['node', ['recipes/16-loopback-edge-bridges-and-powershell/bridge_workflow_demo.mjs', '--demo']],
+  ['node', ['recipes/17-unified-api-v14-pq-autodrone-remediation/unified_v14_demo.mjs', '--demo']],
 ];
 
 const childEnv = {
