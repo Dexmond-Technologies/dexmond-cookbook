@@ -2,12 +2,10 @@
 
 ## Reporting a Vulnerability
 
-Dexmond Technologies Ltd (Ireland, CRO 821095) takes security seriously.
+Please report security vulnerabilities privately to **security@dexmond.com** (or via GitHub Private Vulnerability Reporting) rather than opening a public issue.
 
-- **Please do NOT open public GitHub issues for security vulnerabilities.**
-- Report vulnerabilities privately via **GitHub Security Advisories** on this repository or email **security@dexmond.com** with reproduction details.
-- We acknowledge valid reports within **48 hours** and coordinate responsible disclosure.
+Note: Cookbook recipes run against either `--demo` (deterministic local fixtures) or your own `DEXMOND_API_KEY`. Never commit live API keys or production secrets into recipes or pull requests.
 
-## Supported Versions
+We acknowledge reports within **24 hours** and prioritize remediation of any confirmed security issue.
 
-Only the latest published minor release of `@dexmond/sdk`, `@dexmond/mcp-server`, `dexmond-sdk` (PyPI), and `Dexmond-Technologies/dexmond-gate-action@v1` receive security fixes.
+Dexmond Technologies Ltd (Ireland, CRO 821095) · https://dexmond.com/security-trust.html
