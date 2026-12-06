@@ -59,6 +59,7 @@ const demoRuns = [
   ['node', ['recipes/16-loopback-edge-bridges-and-powershell/bridge_workflow_demo.mjs', '--demo']],
   ['node', ['recipes/17-unified-api-v14-pq-autodrone-remediation/unified_v14_demo.mjs', '--demo']],
   ['node', ['recipes/18-streamable-http-mcp-and-annotations/streamable_mcp_demo.mjs', '--demo']],
+  ['node', ['recipes/19-mcp-security-gate-ci-and-cli/mcp_security_gate_demo.mjs', '--demo']],
 ];
 
 const childEnv = {

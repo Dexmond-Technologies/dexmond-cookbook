@@ -61,7 +61,8 @@ node recipes/01-llm-prompt-injection-firewall/firewall.mjs
 | 15 | [Model-Agnostic Agent Environments (Claude / Gemini / OpenAI)](recipes/15-model-agnostic-agent-environments/) | `/api/v1/modules.php`, `sentinel.policy_compile`, `prolab.apk_inspect` | Node.js + Python | Yes | [Modules Hub](https://dexmond.com/modules.html) |
 | 16 | [Loopback Edge Bridges (Sentinel 2.0 & Android ProLab) + PowerShell](recipes/16-loopback-edge-bridges-and-powershell/) | `@dexmond/mcp-server@2.4.0`, `X-Dexmond-Confirm-Action` | Node.js + Bash + PowerShell | Yes | [API Docs](https://dexmond.com/api-docs.html) |
 | 17 | [Unified API v1.4 (AUTODRONE, DPI, SBOM, E-04) & TeslaForge RF](recipes/17-unified-api-v14-pq-autodrone-remediation/) | `@dexmond/mcp-server@2.5.0` (33 tools), `teslacoil.design_calc` | Node.js | Yes | [Modules Hub](https://dexmond.com/modules.html) |
-| 18 | [Zero-Install Streamable-HTTP MCP (`POST /mcp`) & Tool Annotations](recipes/18-streamable-http-mcp-and-annotations/) | `@dexmond/mcp-server@2.6.0` (MCP `2025-06-18`), `POST /mcp` | Node.js / JSON-RPC 2.0 | Yes | [Integrations Hub](https://dexmond.com/integrations.html#sec-claude) |
+| 18 | [Zero-Install Streamable-HTTP MCP (`POST /mcp`) & Tool Annotations](recipes/18-streamable-http-mcp-and-annotations/) | `@dexmond/mcp-server@2.7.0` (MCP `2025-06-18`), `POST /mcp` | Node.js / JSON-RPC 2.0 | Yes | [Integrations Hub](https://dexmond.com/integrations.html#sec-claude) |
+| 19 | [Full-Stack MCP Security Gate (Tool-Poisoning API, CLI & SARIF Action)](recipes/19-mcp-security-gate-ci-and-cli/) | `shield.mcp_audit`, `dexmond-gate-action@v1.2.0`, `dexmond mcp-audit` | Node.js / YAML | Yes | [Free MCP Auditor](https://dexmond.com/free-tools/mcp-security-auditor.html) |
 
 > **Important Note on Recipe 10 (`intellidex.analyze`):** Strictly read-only statistical and probability math — zero trade execution and not financial advice.
 
