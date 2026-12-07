@@ -14,7 +14,7 @@ node recipes/18-streamable-http-mcp-and-annotations/streamable_mcp_demo.mjs --de
 
 ```bash
 export DEXMOND_API_KEY="dx_live_YOUR_KEY"
-export DEXMOND_MCP_URL="https://api.dexmond.com/mcp"   # or http://127.0.0.1:8787/mcp locally
+export DEXMOND_MCP_URL="https://api.dexmond.com/v1/mcp"   # or http://127.0.0.1:8787/v1/mcp locally
 node recipes/18-streamable-http-mcp-and-annotations/streamable_mcp_demo.mjs
 ```
 

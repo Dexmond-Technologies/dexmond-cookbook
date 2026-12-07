@@ -13,7 +13,7 @@ node recipes/19-mcp-security-gate-ci-and-cli/mcp_security_gate_demo.mjs --demo
 ```bash
 npx @dexmond/sdk@3.6.2 mcp-audit ./mcp-tools.json
 dexmond-py --demo mcp-audit --file ./mcp-tools.json
-npx @dexmond/sdk@3.6.2 mcp-check https://api.dexmond.com/mcp
+npx @dexmond/sdk@3.6.2 mcp-check https://api.dexmond.com/v1/mcp
 ```
 
 ## Automate in GitHub Actions (SARIF 2.1.0 Code Scanning)

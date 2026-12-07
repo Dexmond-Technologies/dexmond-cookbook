@@ -14,7 +14,7 @@
 import http from 'node:http';
 
 const IS_DEMO = process.argv.includes('--demo') || !process.env.DEXMOND_API_KEY;
-const MCP_URL = (process.env.DEXMOND_MCP_URL || 'https://api.dexmond.com/mcp').replace(/\/+$/, '');
+const MCP_URL = (process.env.DEXMOND_MCP_URL || 'https://api.dexmond.com/v1/mcp').replace(/\/+$/, '');
 const DEMO_API = 'https://dexmond.com/api/demo.php';
 const MODULES_API = 'https://dexmond.com/api/v1/modules.php';
 
