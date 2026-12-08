@@ -86,6 +86,35 @@ npx @dexmond/sdk install-mcp
 
 ---
 
+## Pre-Commit Hook & VS Code / Cursor Extension Recipes
+
+### Block Leaked Secrets, Open Supabase RLS & Poisoned MCP Manifests Locally (`dexmond-pre-commit` v1.0.0)
+```yaml
+# .pre-commit-config.yaml
+repos:
+  - repo: https://github.com/Dexmond-Technologies/dexmond-pre-commit
+    rev: v1.0.0
+    hooks:
+      - id: dexmond-secret-gate
+      - id: dexmond-sql-rls-gate
+      - id: dexmond-mcp-audit
+```
+
+### Real-Time IDE Diagnostics in VS Code & Cursor (`.vsix`)
+```bash
+# Download & install the zero-dependency VSIX (works in zero-key demo mode or with DEXMOND_API_KEY)
+curl -fsSLO https://github.com/Dexmond-Technologies/dexmond-sdk/releases/download/vscode-ext-v1.0.0/dexmond-security-1.0.0.vsix
+code --install-extension dexmond-security-1.0.0.vsix   # or: cursor --install-extension dexmond-security-1.0.0.vsix
+```
+
+### Reproducible 60-Fixture Security Benchmarks
+```bash
+git clone https://github.com/Dexmond-Technologies/dexmond-security-benchmarks.git
+cd dexmond-security-benchmarks && npm test && npm run bench:local
+```
+
+---
+
 ## Links & Documentation
 
 - **API Reference (41 Ops):** https://dexmond.com/api-docs.html · [OpenAPI 3.1 Spec](https://dexmond.com/openapi.json)
