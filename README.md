@@ -64,6 +64,7 @@ node recipes/01-llm-prompt-injection-firewall/firewall.mjs
 | 17 | [Unified API v1.4 (AUTODRONE, DPI, SBOM, E-04) & TeslaForge RF](recipes/17-unified-api-v14-pq-autodrone-remediation/) | `@dexmond/mcp-server@2.5.0` (33 tools), `teslacoil.design_calc` | Node.js | Yes | [Modules Hub](https://dexmond.com/modules.html) |
 | 18 | [Zero-Install Streamable-HTTP MCP (`POST /mcp`) & Tool Annotations](recipes/18-streamable-http-mcp-and-annotations/) | `@dexmond/mcp-server@2.7.0` (MCP `2025-06-18`), `POST /mcp` | Node.js / JSON-RPC 2.0 | Yes | [Integrations Hub](https://dexmond.com/integrations.html#sec-claude) |
 | 19 | [Full-Stack MCP Security Gate (Tool-Poisoning API, CLI & SARIF Action)](recipes/19-mcp-security-gate-ci-and-cli/) | `shield.mcp_audit`, `dexmond-gate-action@v1.2.0`, `dexmond mcp-audit` | Node.js / YAML | Yes | [Free MCP Auditor](https://dexmond.com/free-tools/mcp-security-auditor.html) |
+| 20 | [Supabase RLS Auto-Fix + Cursor/Claude MCP Security Demo (30s Lab)](recipes/20-supabase-rls-and-cursor-mcp-demo/) | `dexmond-mcp-audit@1.1.0`, `dexmond-gate-action@v1`, `mcp-audit-action@v1`, VS Code `v1.1.0` | SQL / JSON / Node.js / YAML | Yes (Zero Key) | [RLSGuard Sandbox](https://dexmond.com/rlsguard.html) |
 
 > **Important Note on Recipe 10 (`intellidex.analyze`):** Strictly read-only statistical and probability math — zero trade execution and not financial advice.
 
@@ -100,11 +101,11 @@ repos:
       - id: dexmond-mcp-audit
 ```
 
-### Real-Time IDE Diagnostics in VS Code & Cursor (`.vsix`)
+### Real-Time IDE Diagnostics in VS Code & Cursor (Official VS Code Marketplace `v1.1.0`)
 ```bash
-# Download & install the zero-dependency VSIX (works in zero-key demo mode or with DEXMOND_API_KEY)
-curl -fsSLO https://github.com/Dexmond-Technologies/dexmond-sdk/releases/download/vscode-ext-v1.0.0/dexmond-security-1.0.0.vsix
-code --install-extension dexmond-security-1.0.0.vsix   # or: cursor --install-extension dexmond-security-1.0.0.vsix
+# Install directly from Microsoft Visual Studio Marketplace (zero-key demo mode or DEXMOND_API_KEY)
+code --install-extension dexmond-technologies.dexmond-security
+# Listing: https://marketplace.visualstudio.com/items?itemName=dexmond-technologies.dexmond-security
 ```
 
 ### Reproducible 60-Fixture Security Benchmarks

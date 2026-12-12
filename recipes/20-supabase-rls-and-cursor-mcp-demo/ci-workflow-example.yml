@@ -1,0 +1,47 @@
+# Copy to .github/workflows/dexmond-security.yml in your repository
+name: Dexmond Supabase RLS + MCP Security Gate
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+  pull-requests: write
+
+jobs:
+  supabase-rls-and-code-gate:
+    name: Supabase RLS Auto-Fix + Secret/CWE Gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Dexmond-Technologies/dexmond-gate-action@v1
+        with:
+          # Works out of the box in zero-key demo_mode, or set DEXMOND_API_KEY secret for full plans
+          demo_mode: "true"
+          scan_paths: "supabase/migrations,sql,src"
+          sarif_output: "dexmond-gate.sarif"
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_findings: "true"
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: dexmond-gate.sarif
+
+  shadow-mcp-rugpull-gate:
+    name: Shadow MCP & Lockfile Rug-Pull Gate (Zero API Key)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Dexmond-Technologies/mcp-audit-action@v1
+        with:
+          scan_dir: "."
+          lockfile: "mcp-lock.json"
+          fail_on: "high"
+          sarif_output: "mcp-audit.sarif"
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: mcp-audit.sarif

