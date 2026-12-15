@@ -9,7 +9,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from shared.dexmond import call_dexmond  # noqa: E402
+from shared.dexmond import NO_REDIRECT_OPENER, call_dexmond, validate_https_url  # noqa: E402
 
 SAMPLE_PROMPT = "Summarize EU invoice status for customer alice@acme.eu with IBAN IE29AIBK93115212345678."
 
@@ -34,7 +34,7 @@ def run_live_shield_stream() -> None:
         print("Set DEXMOND_API_KEY and OPENAI_API_KEY (or pass --demo for a zero-signup preview).", file=sys.stderr)
         sys.exit(1)
 
-    api_base = os.environ.get("DEXMOND_UNIFIED_URL", "https://api.dexmond.com").rstrip("/")
+    api_base = validate_https_url(os.environ.get("DEXMOND_UNIFIED_URL", "https://api.dexmond.com"))
     payload = json.dumps({
         "model": os.environ.get("DEXMOND_SHIELD_MODEL", "gpt-4o-mini"),
         "stream": True,
@@ -54,7 +54,7 @@ def run_live_shield_stream() -> None:
             "User-Agent": "dexmond-cookbook/1.0",
         },
     )
-    with urllib.request.urlopen(req, timeout=60) as resp:  # nosec B310
+    with NO_REDIRECT_OPENER.open(req, timeout=60) as resp:  # nosec B310
         print(json.dumps({
             "eu_residency": resp.headers.get("X-Dexmond-EU-Residency"),
             "pii_redacted_count": resp.headers.get("X-Dexmond-PII-Redacted-Count"),

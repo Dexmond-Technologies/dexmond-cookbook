@@ -5,10 +5,10 @@
  * - default: streams POST /v1/shield/chat/completions (SSE) with EU PII redaction & LLM01 pre-gate
  *            and optionally proxies an upstream Streamable HTTP MCP server via POST /v1/shield/mcp
  */
-import { callDexmond } from '../../shared/dexmond.mjs';
+import { callDexmond, validateHttpsUrl } from '../../shared/dexmond.mjs';
 
 const demo = process.argv.includes('--demo');
-const apiBase = (process.env.DEXMOND_UNIFIED_URL || 'https://api.dexmond.com').replace(/\/+$/, '');
+const apiBase = validateHttpsUrl(process.env.DEXMOND_UNIFIED_URL || 'https://api.dexmond.com');
 const samplePrompt =
   process.argv.find((a) => a.startsWith('--prompt='))?.slice(9) ||
   'Summarize EU invoice status for customer alice@acme.eu with IBAN IE29AIBK93115212345678.';
@@ -39,6 +39,7 @@ async function runLiveShieldStream() {
 
   const res = await fetch(`${apiBase}/v1/shield/chat/completions`, {
     method: 'POST',
+    redirect: 'error',
     headers: {
       Authorization: `Bearer ${dexKey}`,
       'X-Provider-Key': providerKey,

@@ -6,12 +6,15 @@ on:
       - 'sql/**'
       - 'migrations/**'
 
+permissions:
+  contents: read
+
 jobs:
   dexmond_gate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: Dexmond-Technologies/DEXMONDWEBSiTE/actions/dexmond-gate@main
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: Dexmond-Technologies/dexmond-gate-action@v1 # pin to release commit SHA in production
         with:
           api-key: ${{ secrets.DEXMOND_API_KEY }}
           mode: 'both'
