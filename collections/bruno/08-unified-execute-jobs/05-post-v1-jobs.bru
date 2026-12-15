@@ -1,0 +1,31 @@
+meta {
+  name: POST /v1/jobs — Submit an approved paid operation for asynchronous execution (202 Accepted)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{BASE_URL}}/v1/jobs
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "service": "B-01",
+    "params": {
+      "text": "Async DLP inspection payload for customer alice@acme.eu.",
+      "action": "redact"
+    }
+  }
+}
+
+docs {
+  Submit an approved paid operation for asynchronous execution (202 Accepted)
+}

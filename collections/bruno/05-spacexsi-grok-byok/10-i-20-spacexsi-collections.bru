@@ -1,0 +1,44 @@
+meta {
+  name: I-20 (spacexsi-collections) — SpaceXSI Collections Search (BYOK)
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{BASE_URL}}/v1/execute
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-XAI-Key: {{XAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "service": "I-20",
+    "dry_run": true,
+    "params": {
+      "model": "grok-4.7",
+      "transfer_consent": [
+        "grok"
+      ],
+      "prompt": "Search the indexed security policy collection for key rotation intervals.",
+      "file_search": {
+        "collection_ids": [
+          "collection_example_id"
+        ]
+      }
+    }
+  }
+}
+
+docs {
+  One BYOK Responses call with file_search against collection ids the customer already created. This service does not upload documents.
+
+  Tier: intermediate | Credits: 10 | Slug: spacexsi-collections
+  Note: dry_run is true by default so you can verify payloads and credits before live upstream execution.
+}

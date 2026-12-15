@@ -1,0 +1,33 @@
+meta {
+  name: POST /v1/openai/responses/{id}/cancel — Cancel an in-progress background OpenAI response
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{BASE_URL}}/v1/openai/responses/:id/cancel
+  body: json
+  auth: none
+}
+
+params:path {
+  id: resp_example_id
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+}
+
+body:json {
+  {
+    "transfer_consent": [
+      "openai"
+    ]
+  }
+}
+
+docs {
+  Cancel an in-progress background OpenAI response
+}

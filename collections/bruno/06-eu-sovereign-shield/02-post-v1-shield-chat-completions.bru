@@ -1,0 +1,44 @@
+meta {
+  name: POST /v1/shield/chat/completions — 1-line OpenAI SDK drop-in EU Sovereign AI Shield proxy (auto-infers...
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{BASE_URL}}/v1/shield/chat/completions
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-Provider-Key: {{OPENAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "model": "gpt-6-luna",
+    "stream": false,
+    "transfer_consent": [
+      "openai"
+    ],
+    "dlp_mode": "redact",
+    "restore_pii": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a concise EU compliance assistant."
+      },
+      {
+        "role": "user",
+        "content": "Draft a one-sentence confirmation for customer alice@acme.eu regarding IBAN IE29AIBK93115212345678."
+      }
+    ]
+  }
+}
+
+docs {
+  1-line OpenAI SDK drop-in EU Sovereign AI Shield proxy (auto-infers OpenAI/Anthropic/Gemini/xAI from model, stream:true SSE, OWASP LLM01 pre-gate, ML-DSA-65 receipts)
+}

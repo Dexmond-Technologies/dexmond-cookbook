@@ -1,0 +1,41 @@
+meta {
+  name: POST /v1/anthropic/messages — Anthropic Claude Messages API (BYOK-only via X-Anthropic-Key, sync or stream:true...
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{BASE_URL}}/v1/anthropic/messages
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-Anthropic-Key: {{ANTHROPIC_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "model": "claude-sonnet-5-5",
+    "transfer_consent": [
+      "anthropic"
+    ],
+    "max_tokens": 256,
+    "dlp_mode": "redact",
+    "restore_pii": true,
+    "system": "You are a concise EU compliance engineering assistant.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Summarize GDPR Article 49 explicit consent in two bullet points for customer alice@acme.eu (IBAN IE29AIBK93115212345678)."
+      }
+    ]
+  }
+}
+
+docs {
+  Anthropic Claude Messages API (BYOK-only via X-Anthropic-Key, sync or stream:true SSE, meters I-27) with DataGuardian DLP, OWASP LLM01 pre-gate, SSRF guard & caller-asserted GDPR Art. 49 transfer_consent
+}

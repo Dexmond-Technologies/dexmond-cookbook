@@ -1,0 +1,19 @@
+meta {
+  name: GET /v1/mcp/scorecard — Verify and inspect a signed MCP badge token
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{BASE_URL}}/v1/mcp/scorecard?token=<signed-mcp-badge-token>
+  body: none
+  auth: none
+}
+
+params:query {
+  token: <signed-mcp-badge-token>
+}
+
+docs {
+  Verify and inspect a signed MCP badge token
+}

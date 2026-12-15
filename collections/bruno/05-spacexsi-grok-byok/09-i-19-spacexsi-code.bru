@@ -1,0 +1,39 @@
+meta {
+  name: I-19 (spacexsi-code) — SpaceXSI Code Execution (BYOK)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{BASE_URL}}/v1/execute
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-XAI-Key: {{XAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "service": "I-19",
+    "dry_run": true,
+    "params": {
+      "model": "grok-4.7",
+      "transfer_consent": [
+        "grok"
+      ],
+      "prompt": "Compute the first 10 Fibonacci numbers and verify their sum using sandboxed code execution."
+    }
+  }
+}
+
+docs {
+  One BYOK Responses call with the code_interpreter tool. Python runs in the SpaceXSI sandbox. Dexmond does not run it. A host timeout refunds Dexmond credits and is not a successful execution. There is no official deferred job id for this tool.
+
+  Tier: intermediate | Credits: 10 | Slug: spacexsi-code
+  Note: dry_run is true by default so you can verify payloads and credits before live upstream execution.
+}

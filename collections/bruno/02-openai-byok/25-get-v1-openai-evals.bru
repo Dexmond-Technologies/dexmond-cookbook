@@ -1,0 +1,20 @@
+meta {
+  name: GET /v1/openai/evals — List tenant-owned OpenAI evaluation suites
+  type: http
+  seq: 25
+}
+
+get {
+  url: {{BASE_URL}}/v1/openai/evals
+  body: none
+  auth: none
+}
+
+headers {
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+}
+
+docs {
+  List tenant-owned OpenAI evaluation suites
+}

@@ -72,6 +72,19 @@ node recipes/01-llm-prompt-injection-firewall/firewall.mjs
 
 ---
 
+## Ready-to-Import API Collections (Postman, Insomnia & Bruno)
+
+Import the entire **Dexmond Unified API** (**43 live services**, **66 OpenAPI 3.1 paths / 77 HTTP operations**, 4 native BYOK AI providers — OpenAI `I-21..I-26`, Anthropic Claude `I-27..I-28`, Google Gemini `I-29..I-30`, SpaceXSI Grok `I-11..I-20` — EU Sovereign Shield, and Streamable-HTTP MCP) directly into your API client with zero hardcoded secrets:
+
+- **Guide & BYOK Header Reference:** [`collections/README.md`](collections/README.md)
+- **Postman v2.1:** [`collections/dexmond-unified-api.postman_collection.json`](collections/dexmond-unified-api.postman_collection.json)
+- **Insomnia v4:** [`collections/dexmond-unified-api.insomnia.json`](collections/dexmond-unified-api.insomnia.json)
+- **Bruno (Git-native `.bru`):** [`collections/bruno/`](collections/bruno/)
+
+Regenerate or verify locally using pure Node.js stdlib (`node scripts/generate_collections.mjs` / `node scripts/verify_collections.mjs`).
+
+---
+
 ## Wrangler-Grade CLI & Official SDKs
 
 ```bash
@@ -120,6 +133,7 @@ cd dexmond-security-benchmarks && npm test && npm run bench:local
 
 ## Links & Documentation
 
+- **API Collections (Postman, Insomnia, Bruno):** [`collections/`](collections/) (all 66 OpenAPI 3.1 paths & 43 live services)
 - **API Reference (41 Ops):** https://dexmond.com/api-docs.html · [OpenAPI 3.1 Spec](https://dexmond.com/openapi.json)
 - **Integrations Hub:** https://dexmond.com/integrations.html (Claude Code, Cursor, LangChain, OpenAI Agents, CrewAI, n8n, GitHub Actions)
 - **Pricing & Live Sandbox:** https://dexmond.com/pricing.html · [Compare vs Alternatives](https://dexmond.com/compare.html)

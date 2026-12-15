@@ -1,0 +1,42 @@
+meta {
+  name: I-13 (spacexsi-image) — SpaceXSI Image Generation and Edit (BYOK)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{BASE_URL}}/v1/execute
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-XAI-Key: {{XAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "service": "I-13",
+    "dry_run": true,
+    "params": {
+      "operation": "generate",
+      "model": "grok-imagine-image-2.0",
+      "transfer_consent": [
+        "grok"
+      ],
+      "prompt": "Minimalist architectural blueprint diagram of an EU cloud security shield, clean vector style.",
+      "aspect_ratio": "16:9",
+      "n": 1
+    }
+  }
+}
+
+docs {
+  Direct Imagine image API. Default model grok-imagine-image-2.0. Generate or edit one https image. deferred returns a request_id; operation status reads it and does not claim done until SpaceXSI does. The per-image bill is on the customer key.
+
+  Tier: intermediate | Credits: 8 | Slug: spacexsi-image
+  Note: dry_run is true by default so you can verify payloads and credits before live upstream execution.
+}

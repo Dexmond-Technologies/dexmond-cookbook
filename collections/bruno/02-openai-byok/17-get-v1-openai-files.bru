@@ -1,0 +1,20 @@
+meta {
+  name: GET /v1/openai/files — List tenant-owned OpenAI files
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{BASE_URL}}/v1/openai/files
+  body: none
+  auth: none
+}
+
+headers {
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+}
+
+docs {
+  List tenant-owned OpenAI files
+}

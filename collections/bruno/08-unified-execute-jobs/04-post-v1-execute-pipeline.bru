@@ -1,0 +1,44 @@
+meta {
+  name: POST /v1/execute/pipeline — Atomic multi-step operation pipeline with partial failure refunds and hybrid PQ receipt
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{BASE_URL}}/v1/execute/pipeline
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "sign_receipt": true,
+    "steps": [
+      {
+        "service": "B-01",
+        "params": {
+          "text": "Contact alice@acme.eu regarding SQL migration.",
+          "action": "redact"
+        }
+      },
+      {
+        "service": "B-06",
+        "params": {
+          "sql": "SELECT id, status FROM public.orders LIMIT 10;",
+          "dialect": "postgres",
+          "policy": "read_only"
+        }
+      }
+    ]
+  }
+}
+
+docs {
+  Atomic multi-step operation pipeline with partial failure refunds and hybrid PQ receipt
+}

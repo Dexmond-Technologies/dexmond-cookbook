@@ -1,0 +1,32 @@
+meta {
+  name: POST /v1/openai/moderations — Classify text/image content via OpenAI Omni Moderation (omni-moderation-latest)
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{BASE_URL}}/v1/openai/moderations
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "model": "omni-moderation-latest",
+    "transfer_consent": [
+      "openai"
+    ],
+    "input": "Monthly compliance audit summary for our European cloud region."
+  }
+}
+
+docs {
+  Classify text/image content via OpenAI Omni Moderation (omni-moderation-latest)
+}

@@ -1,0 +1,35 @@
+meta {
+  name: POST /v1/openai/images/generations — Generate images via OpenAI Images API (gpt-image-2 / gpt-image-1-mini) with DLP...
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{BASE_URL}}/v1/openai/images/generations
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "model": "gpt-image-2.6-flare",
+    "transfer_consent": [
+      "openai"
+    ],
+    "prompt": "Clean minimalist architectural diagram of an EU-resident AI security proxy.",
+    "size": "1024x1024",
+    "quality": "medium",
+    "n": 1
+  }
+}
+
+docs {
+  Generate images via OpenAI Images API (gpt-image-2 / gpt-image-1-mini) with DLP prompt pre-scan
+}

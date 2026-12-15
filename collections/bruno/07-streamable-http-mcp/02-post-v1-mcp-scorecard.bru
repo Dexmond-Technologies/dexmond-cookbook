@@ -1,0 +1,42 @@
+meta {
+  name: POST /v1/mcp/scorecard — Audit an MCP server tools[] manifest and generate a cryptographically signed Grade...
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{BASE_URL}}/v1/mcp/scorecard
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "server_name": "example-mcp-server",
+    "tools": [
+      {
+        "name": "list_projects",
+        "description": "List project metadata in read-only mode.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      }
+    ]
+  }
+}
+
+docs {
+  Audit an MCP server tools[] manifest and generate a cryptographically signed Grade A–F scorecard & README badge token
+}

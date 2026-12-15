@@ -1,0 +1,32 @@
+meta {
+  name: POST /v1/webhooks — Register an HTTPS-only SSRF-validated outbound webhook signed with Ed25519 + NIST...
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{BASE_URL}}/v1/webhooks
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "url": "https://example.com/webhooks/dexmond",
+    "events": [
+      "job.completed",
+      "job.failed"
+    ],
+    "description": "Dexmond async job completion notifications"
+  }
+}
+
+docs {
+  Register an HTTPS-only SSRF-validated outbound webhook signed with Ed25519 + NIST FIPS-204 ML-DSA-65
+}

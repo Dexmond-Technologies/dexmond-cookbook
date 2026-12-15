@@ -1,0 +1,40 @@
+meta {
+  name: I-17 (spacexsi-realtime) — SpaceXSI Realtime Voice Session (BYOK)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{BASE_URL}}/v1/execute
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-XAI-Key: {{XAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "service": "I-17",
+    "dry_run": true,
+    "params": {
+      "model": "grok-voice-latest",
+      "transfer_consent": [
+        "grok"
+      ],
+      "expires_seconds": 120,
+      "instructions": "You are a concise technical support assistant."
+    }
+  }
+}
+
+docs {
+  Mints a short-lived client secret for wss://api.x.ai/v1/realtime. The browser connects to SpaceXSI with that secret. Dexmond does not proxy the audio. completed stays false because the call has not started. Speech-to-speech and realtime voice are this same socket.
+
+  Tier: intermediate | Credits: 4 | Slug: spacexsi-realtime
+  Note: dry_run is true by default so you can verify payloads and credits before live upstream execution.
+}

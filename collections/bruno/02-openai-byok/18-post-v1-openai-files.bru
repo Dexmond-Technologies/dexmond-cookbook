@@ -1,0 +1,33 @@
+meta {
+  name: POST /v1/openai/files — Upload a file to OpenAI Files API (tenant-bound)
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{BASE_URL}}/v1/openai/files
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "transfer_consent": [
+      "openai"
+    ],
+    "purpose": "assistants",
+    "filename": "policy-notes.txt",
+    "content_text": "Zero-retention DLP policy reference document."
+  }
+}
+
+docs {
+  Upload a file to OpenAI Files API (tenant-bound)
+}

@@ -1,0 +1,19 @@
+meta {
+  name: GET /v1/openai/health — OpenAI provider health, circuit breaker, concurrency, credential broker status, and...
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{BASE_URL}}/v1/openai/health
+  body: none
+  auth: none
+}
+
+params:query {
+  ~live: true
+}
+
+docs {
+  OpenAI provider health, circuit breaker, concurrency, credential broker status, and optional live model probe (?live=true)
+}

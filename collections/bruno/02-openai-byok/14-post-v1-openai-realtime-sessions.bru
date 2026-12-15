@@ -1,0 +1,33 @@
+meta {
+  name: POST /v1/openai/realtime/sessions — Mint short-lived ephemeral Realtime API client secret (/v1/realtime/client_secrets)...
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{BASE_URL}}/v1/openai/realtime/sessions
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "transfer_consent": [
+      "openai"
+    ],
+    "session_type": "realtime",
+    "expires_after_seconds": 120,
+    "instructions": "You are a concise voice assistant for technical onboarding."
+  }
+}
+
+docs {
+  Mint short-lived ephemeral Realtime API client secret (/v1/realtime/client_secrets) for WebRTC/WebSocket voice without exposing master API keys
+}

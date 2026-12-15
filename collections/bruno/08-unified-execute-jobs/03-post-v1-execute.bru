@@ -1,0 +1,33 @@
+meta {
+  name: POST /v1/execute — Unified natural-language or structured execution endpoint
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{BASE_URL}}/v1/execute
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "service": "B-01",
+    "dry_run": true,
+    "sign_receipt": true,
+    "params": {
+      "text": "Customer Alice Example (alice@acme.eu), IBAN IE29AIBK93115212345678.",
+      "action": "redact"
+    }
+  }
+}
+
+docs {
+  Unified natural-language or structured execution endpoint
+}

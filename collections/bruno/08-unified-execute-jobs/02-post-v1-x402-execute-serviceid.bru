@@ -1,0 +1,33 @@
+meta {
+  name: POST /v1/x402/execute/{serviceId} — Execute an allowlisted deterministic verifier (B-01, B-06, B-10, B-14, E-04) via...
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{BASE_URL}}/v1/x402/execute/:serviceId
+  body: json
+  auth: none
+}
+
+params:path {
+  serviceId: B-01
+}
+
+headers {
+  Content-Type: application/json
+  ~PAYMENT-SIGNATURE: <x402-usdc-base-payment-signature>
+}
+
+body:json {
+  {
+    "params": {
+      "text": "Scan customer alice@acme.eu IBAN IE29AIBK93115212345678 for PII.",
+      "action": "redact"
+    }
+  }
+}
+
+docs {
+  Execute an allowlisted deterministic verifier (B-01, B-06, B-10, B-14, E-04) via HTTP 402 x402 USDC payment
+}

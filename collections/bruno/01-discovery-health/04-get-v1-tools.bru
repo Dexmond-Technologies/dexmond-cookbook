@@ -1,0 +1,21 @@
+meta {
+  name: GET /v1/tools — Model-agnostic external agent tool definitions (format=openai|claude|gemini|mcp)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{BASE_URL}}/v1/tools?format=openai
+  body: none
+  auth: none
+}
+
+params:query {
+  format: openai
+  ~module: 
+  ~tier: 
+}
+
+docs {
+  Model-agnostic external agent tool definitions (format=openai|claude|gemini|mcp)
+}

@@ -1,0 +1,25 @@
+meta {
+  name: GET /v1/jobs/{id} — Poll status, result, hybrid PQ proof, and error of a key-owned async job
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{BASE_URL}}/v1/jobs/:id
+  body: none
+  auth: none
+}
+
+params:path {
+  id: job_example_id
+}
+
+headers {
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+}
+
+docs {
+  Poll status, result, hybrid PQ proof, and error of a key-owned async job
+
+  Requires the exact authenticated API key that submitted the job (strict key-hash owner binding). Returns 404 for unknown IDs or jobs owned by another key to prevent enumeration / cross-tenant IDOR.
+}

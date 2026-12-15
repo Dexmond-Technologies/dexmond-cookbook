@@ -1,0 +1,37 @@
+meta {
+  name: POST /mcp — MCP tools/call (dexmond_dlp_scan)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{BASE_URL}}/mcp
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  MCP-Protocol-Version: 2025-06-18
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+      "name": "dexmond_dlp_scan",
+      "arguments": {
+        "text": "Customer alice@acme.eu IBAN IE29AIBK93115212345678",
+        "action": "redact"
+      }
+    }
+  }
+}
+
+docs {
+  Invoke the authenticated dexmond_dlp_scan MCP tool over Streamable-HTTP JSON-RPC 2.0.
+}

@@ -1,0 +1,27 @@
+meta {
+  name: POST /v1/billing/webhook — Stripe webhook receiver (HMAC-SHA256 verified, rejects Authorization header)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{BASE_URL}}/v1/billing/webhook
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Stripe-Signature: <stripe-hmac-sha256-signature>
+}
+
+body:json {
+  {
+    "id": "evt_example_stripe_webhook",
+    "type": "checkout.session.completed"
+  }
+}
+
+docs {
+  Stripe webhook receiver (HMAC-SHA256 verified, rejects Authorization header)
+}

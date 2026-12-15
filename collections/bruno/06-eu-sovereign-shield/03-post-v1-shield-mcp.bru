@@ -1,0 +1,41 @@
+meta {
+  name: POST /v1/shield/mcp — EU Sovereign Transparent MCP Security Gateway (SSRF-safe upstream HTTPS proxy,...
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{BASE_URL}}/v1/shield/mcp
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  ~X-Upstream-Authorization: Bearer {{DEXMOND_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "upstream_url": "https://api.dexmond.com/mcp",
+    "policy": {
+      "dlp_mode": "redact",
+      "allow_tools": [
+        "dexmond_discover_modules",
+        "dexmond_dlp_scan"
+      ]
+    },
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/list",
+      "params": {}
+    }
+  }
+}
+
+docs {
+  EU Sovereign Transparent MCP Security Gateway (SSRF-safe upstream HTTPS proxy, runtime mcp-lock.json rug-pull pinning, tool allowlists, bidirectional DLP & ML-DSA-65 receipts)
+}

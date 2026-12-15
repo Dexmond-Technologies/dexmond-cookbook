@@ -1,0 +1,25 @@
+meta {
+  name: DELETE /v1/openai/responses/{id} — Delete a stored OpenAI response (requires X-Dexmond-Confirm-Action: true)
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{BASE_URL}}/v1/openai/responses/:id
+  body: none
+  auth: none
+}
+
+params:path {
+  id: resp_example_id
+}
+
+headers {
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+  ~X-Dexmond-Confirm-Action: OPT_IN_AFTER_HUMAN_REVIEW
+}
+
+docs {
+  Delete a stored OpenAI response (requires X-Dexmond-Confirm-Action: true)
+}

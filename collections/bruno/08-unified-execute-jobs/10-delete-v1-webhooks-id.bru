@@ -1,0 +1,23 @@
+meta {
+  name: DELETE /v1/webhooks/{id} — Delete an outbound webhook owned by the authenticated tenant
+  type: http
+  seq: 10
+}
+
+delete {
+  url: {{BASE_URL}}/v1/webhooks/:id
+  body: none
+  auth: none
+}
+
+params:path {
+  id: wh_example_id
+}
+
+headers {
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+}
+
+docs {
+  Delete an outbound webhook owned by the authenticated tenant
+}

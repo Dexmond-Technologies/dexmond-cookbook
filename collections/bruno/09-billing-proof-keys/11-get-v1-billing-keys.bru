@@ -1,0 +1,19 @@
+meta {
+  name: GET /v1/billing/keys — List all masked API keys owned by the authenticated tenant (prefixes, labels,...
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{BASE_URL}}/v1/billing/keys
+  body: none
+  auth: none
+}
+
+headers {
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+}
+
+docs {
+  List all masked API keys owned by the authenticated tenant (prefixes, labels, scopes, allowed IPs)
+}

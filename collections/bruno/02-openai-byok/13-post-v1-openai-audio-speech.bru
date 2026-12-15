@@ -1,0 +1,38 @@
+meta {
+  name: POST /v1/openai/audio/speech — Text-to-speech synthesis (gpt-4o-mini-tts / tts-1 / tts-1-hd; JSON base64 or...
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{BASE_URL}}/v1/openai/audio/speech
+  body: json
+  auth: none
+}
+
+params:query {
+  ~raw: true
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "model": "gpt-4o-mini-tts",
+    "transfer_consent": [
+      "openai"
+    ],
+    "voice": "alloy",
+    "response_format": "mp3",
+    "input": "Dexmond Unified API EU Sovereign Shield is active."
+  }
+}
+
+docs {
+  Text-to-speech synthesis (gpt-4o-mini-tts / tts-1 / tts-1-hd; JSON base64 or ?raw=true audio bytes)
+}

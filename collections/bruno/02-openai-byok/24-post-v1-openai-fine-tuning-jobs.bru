@@ -1,0 +1,33 @@
+meta {
+  name: POST /v1/openai/fine-tuning/jobs — Create an OpenAI fine-tuning job (requires X-Dexmond-Confirm-Action: true)
+  type: http
+  seq: 24
+}
+
+post {
+  url: {{BASE_URL}}/v1/openai/fine-tuning/jobs
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+  ~X-Dexmond-Confirm-Action: OPT_IN_AFTER_HUMAN_REVIEW
+}
+
+body:json {
+  {
+    "transfer_consent": [
+      "openai"
+    ],
+    "model": "gpt-5.4-mini",
+    "training_file": "file_example_training_id"
+  }
+}
+
+docs {
+  Create an OpenAI fine-tuning job (requires X-Dexmond-Confirm-Action: true)
+}
