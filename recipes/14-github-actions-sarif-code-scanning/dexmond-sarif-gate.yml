@@ -15,9 +15,9 @@ jobs:
   security-gate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: Dexmond-Technologies/dexmond-gate-action@v1
+      - uses: Dexmond-Technologies/dexmond-gate-action@v1 # pin to release commit SHA in production
         with:
           api_key: ${{ secrets.DEXMOND_API_KEY }}
           scan_paths: "src,sql"
@@ -25,7 +25,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_findings: "true"
 
-      - uses: github/codeql-action/upload-sarif@v3
+      - uses: github/codeql-action/upload-sarif@2d92b76c45b91eb80fc44c74ce3fce0ee94e8f9d # v3
         if: always()
         with:
           sarif_file: dexmond-gate.sarif

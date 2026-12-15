@@ -5,11 +5,36 @@ import json
 import os
 import secrets
 import urllib.error
+import urllib.parse
 import urllib.request
 from typing import Any
 
-COMMERCE_URL = os.getenv("DEXMOND_API_URL", "https://dexmond.com/api/v1/commerce.php")
-DEMO_URL = os.getenv("DEXMOND_DEMO_URL", "https://dexmond.com/api/demo.php")
+
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Fail-closed redirect handler so credentials are never forwarded cross-origin."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # type: ignore[override]
+        raise RuntimeError(f"HTTP {code} redirect refused to protect API credentials.")
+
+
+NO_REDIRECT_OPENER = urllib.request.build_opener(_NoRedirectHandler)
+
+
+def validate_https_url(raw_url: str, *, allow_loopback_http: bool = False) -> str:
+    cleaned = str(raw_url or "").strip()
+    parsed = urllib.parse.urlparse(cleaned)
+    if parsed.username or parsed.password:
+        raise ValueError("Embedded credentials in URL are forbidden.")
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme == "https" and host:
+        return cleaned.rstrip("/")
+    if allow_loopback_http and parsed.scheme == "http" and host in ("127.0.0.1", "localhost", "::1"):
+        return cleaned.rstrip("/")
+    raise ValueError(f"Insecure URL {cleaned!r} rejected; use https://.")
+
+
+COMMERCE_URL = validate_https_url(os.getenv("DEXMOND_API_URL", "https://dexmond.com/api/v1/commerce.php"))
+DEMO_URL = validate_https_url(os.getenv("DEXMOND_DEMO_URL", "https://dexmond.com/api/demo.php"))
 
 
 def call_dexmond(
@@ -43,9 +68,10 @@ def call_dexmond(
         }
         data = json.dumps({"service": service, "operation": operation, **body_dict}).encode("utf-8")
 
-    req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+    validated_url = validate_https_url(url)
+    req = urllib.request.Request(validated_url, data=data, headers=headers, method="POST")
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with NO_REDIRECT_OPENER.open(req, timeout=timeout) as resp:  # nosec B310
             parsed = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         err_text = exc.read().decode("utf-8", errors="ignore")
