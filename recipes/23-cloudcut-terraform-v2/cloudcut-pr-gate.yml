@@ -1,0 +1,53 @@
+# Drop this workflow into .github/workflows/cloudcut-pr-gate.yml
+# Requires:
+#   - Optional GitHub secret `DEXMOND_API_KEY` (dx_live_... on shield_org/enterprise)
+#     for hosted /v1/cloudcut/terraform/scan + FIPS-204 ML-DSA-65 proof receipts.
+#     Leave `api_key` blank to run offline with the local CloudCut v2 engine.
+#   - Optional committed baseline file `.cloudcut-baseline.json` so PRs fail only
+#     on newly introduced high/critical regressions (`fail_on_new_only: 'true'`).
+
+name: CloudCut Terraform Security Gate
+
+on:
+  pull_request:
+    paths:
+      - '**.tf'
+      - '**.tf.json'
+      - '**.tfvars'
+      - '**.tfvars.json'
+      - '.github/workflows/cloudcut-pr-gate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  cloudcut-terraform-gate:
+    name: Multi-Cloud Terraform Security & Attack-Path Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Dexmond CloudCut IaC Gate v2
+        id: cloudcut
+        uses: Dexmond-Technologies/dexmond-cloudcut-gate@v1
+        with:
+          scan_dir: 'infra'
+          api_key: ${{ secrets.DEXMOND_API_KEY }}
+          fail_on_paths: 'true'
+          fail_on_findings: 'true'
+          severity_threshold: 'high'
+          baseline_file: '.cloudcut-baseline.json'
+          fail_on_new_only: 'true'
+          sarif_output: 'dexmond-cloudcut.sarif'
+          report_output: 'dexmond-cloudcut-report.json'
+          sign_receipt: 'true'
+
+      - name: Upload SARIF 2.1.0 report to GitHub Code Scanning
+        if: always() && hashFiles('dexmond-cloudcut.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ${{ steps.cloudcut.outputs.sarif_file }}
+          category: 'dexmond-cloudcut-terraform'
