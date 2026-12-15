@@ -65,6 +65,7 @@ node recipes/01-llm-prompt-injection-firewall/firewall.mjs
 | 18 | [Zero-Install Streamable-HTTP MCP (`POST /mcp`) & Tool Annotations](recipes/18-streamable-http-mcp-and-annotations/) | `@dexmond/mcp-server@2.7.0` (MCP `2025-06-18`), `POST /mcp` | Node.js / JSON-RPC 2.0 | Yes | [Integrations Hub](https://dexmond.com/integrations.html#sec-claude) |
 | 19 | [Full-Stack MCP Security Gate (Tool-Poisoning API, CLI & SARIF Action)](recipes/19-mcp-security-gate-ci-and-cli/) | `shield.mcp_audit`, `dexmond-gate-action@v1.2.0`, `dexmond mcp-audit` | Node.js / YAML | Yes | [Free MCP Auditor](https://dexmond.com/free-tools/mcp-security-auditor.html) |
 | 20 | [Supabase RLS Auto-Fix + Cursor/Claude MCP Security Demo (30s Lab)](recipes/20-supabase-rls-and-cursor-mcp-demo/) | `dexmond-mcp-audit@1.1.0`, `dexmond-gate-action@v1`, `mcp-audit-action@v1`, VS Code `v1.1.0` | SQL / JSON / Node.js / YAML | Yes (Zero Key) | [RLSGuard Sandbox](https://dexmond.com/rlsguard.html) |
+| 21 | [EU Sovereign Runtime AI & MCP Proxy (AWS `eu-north-1`)](recipes/21-eu-sovereign-runtime-ai-and-mcp-proxy/) | `/v1/shield/chat/completions`, `/v1/shield/mcp` | Node.js + Python | Yes | [API Docs](https://dexmond.com/api-docs.html#shield-runtime) |
 
 > **Important Note on Recipe 10 (`intellidex.analyze`):** Strictly read-only statistical and probability math — zero trade execution and not financial advice.
 
