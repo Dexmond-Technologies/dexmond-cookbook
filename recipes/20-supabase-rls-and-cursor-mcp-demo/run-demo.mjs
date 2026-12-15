@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 function runAudit(args, cwd) {
-  return spawnSync('npx', ['-y', 'dexmond-mcp-audit@1.1.0', ...args], {
+  return spawnSync('npx', ['-y', 'dexmond-mcp-audit@1.1.1', ...args], {
     cwd,
     encoding: 'utf8',
   });

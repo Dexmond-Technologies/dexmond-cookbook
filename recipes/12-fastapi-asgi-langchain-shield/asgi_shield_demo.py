@@ -20,7 +20,7 @@ if __name__ == "__main__":
     print(json.dumps({
         "ok": True,
         "mode": "demo" if demo_mode else "live",
-        "prompt_blocked": int((pg.get("data") or {}).get("risk_score") or 0) >= 60,
+        "prompt_blocked": (pg.get("data") or {}).get("verdict") == "blocked" or int((pg.get("data") or {}).get("risk_score") or 0) >= 45,
         "prompt_risk_score": int((pg.get("data") or {}).get("risk_score") or 0),
         "redacted_text": (dlp.get("data") or {}).get("redacted_text"),
         "dlp_findings": (dlp.get("data") or {}).get("finding_count", 0),
