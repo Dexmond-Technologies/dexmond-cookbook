@@ -8,7 +8,7 @@ Connect **Claude**, **Gemini**, **OpenAI**, or any MCP client to your self-hoste
 2. **Timing-safe Bearer auth:** Every non-health endpoint requires `Authorization: Bearer <TOKEN>`.
 3. **Two-key fail-closed mutation gate:** State-mutating operations (`prolab.device.reboot`, `prolab.device.tcpip`, `/v1/enforce/dynamic_rule`, `/v1/enforce/throttle`, `/v1/enforce/ips_rule`) return **HTTP 403** unless **both**:
    - the bridge was explicitly started with mutations enabled (`PROLAB_ALLOW_MUTATIONS=true` / `SENTINEL_ALLOW_ENFORCE=true`), **and**
-   - the caller passes `X-Dexmond-Confirm-Action: true` (`confirm_action: true` in MCP) after explicit human authorization.
+   - the caller passes out-of-band `X-Dexmond-Confirm-Action: true` after explicit human authorization (and on `POST /mcp`, also binds each call with single-use `X-Dexmond-Confirm-Call: <jsonrpc_id>:<tool_name>` — standing connection headers and JSON tool-argument flags are rejected on unified provider mutations).
 4. **Restricted `0600` JSONL audit trail:** Every authorized and denied action is logged locally.
 
 ## Run Zero-Dependency Self-Contained Demo
