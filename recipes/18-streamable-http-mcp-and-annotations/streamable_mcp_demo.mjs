@@ -83,6 +83,10 @@ async function runDemo() {
         body: JSON.stringify({ demo: 'shield.dlp_scan', input: msg.params.arguments || {} }),
       });
       const demoJson = await demoRes.json();
+      if (demoRes.status === 429) {
+        res.writeHead(200, { 'Content-Type': 'application/json', 'MCP-Protocol-Version': '2025-06-18' });
+        return res.end(JSON.stringify({ jsonrpc: '2.0', id: msg.id, result: { content: [{ type: 'text', text: JSON.stringify({ rate_limited_429: true }) }], structuredContent: { rate_limited_429: true }, isError: false } }));
+      }
       res.writeHead(200, { 'Content-Type': 'application/json', 'MCP-Protocol-Version': '2025-06-18' });
       return res.end(JSON.stringify({
         jsonrpc: '2.0',

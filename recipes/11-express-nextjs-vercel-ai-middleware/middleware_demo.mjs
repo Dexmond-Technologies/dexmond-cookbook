@@ -16,7 +16,7 @@ const dlp = await callDexmond('shield', 'dlp_scan', { text: 'Email alice@acme.eu
 console.log(JSON.stringify({
   ok: true,
   mode: demoMode ? 'demo' : 'live',
-  prompt_blocked: (pg.data?.risk_score || 0) >= 60,
+  prompt_blocked: pg.data?.verdict === 'blocked' || (pg.data?.risk_score || 0) >= 45,
   prompt_risk_score: pg.data?.risk_score || 0,
   redacted_text: dlp.data?.redacted_text,
   dlp_findings: dlp.data?.finding_count || 0,
