@@ -1,0 +1,36 @@
+meta {
+  name: POST /mcp — MCP initialize handshake (Zero-Auth)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{BASE_URL}}/mcp
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  MCP-Protocol-Version: 2025-06-18
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "initialize",
+    "params": {
+      "protocolVersion": "2025-06-18",
+      "capabilities": {},
+      "clientInfo": {
+        "name": "dexmond-api-collection",
+        "version": "1.0.0"
+      }
+    }
+  }
+}
+
+docs {
+  Zero-auth Streamable-HTTP MCP initialize handshake against https://api.dexmond.com/mcp.
+}

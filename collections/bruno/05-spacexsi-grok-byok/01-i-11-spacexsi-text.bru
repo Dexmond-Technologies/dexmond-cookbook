@@ -1,0 +1,41 @@
+meta {
+  name: I-11 (spacexsi-text) — SpaceXSI Text and Tools (BYOK Responses)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/v1/execute
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-XAI-Key: {{XAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "service": "I-11",
+    "dry_run": true,
+    "params": {
+      "model": "grok-4.7",
+      "transfer_consent": [
+        "grok"
+      ],
+      "system": "You are a concise engineering analyst. Reply in two sentences.",
+      "prompt": "What are the advantages of stateless Streamable-HTTP MCP for enterprise agents?",
+      "web_search": true
+    }
+  }
+}
+
+docs {
+  One bring-your-own-key call to the SpaceX Super Intelligence Responses API (grok-4.7 by default). Web search runs on SpaceXSI servers. Function calls are returned and not executed. store is always false. Requires transfer_consent including grok. The SpaceXSI token bill is on the customer key.
+
+  Tier: intermediate | Credits: 10 | Slug: spacexsi-text
+  Note: dry_run is true by default so you can verify payloads and credits before live upstream execution.
+}

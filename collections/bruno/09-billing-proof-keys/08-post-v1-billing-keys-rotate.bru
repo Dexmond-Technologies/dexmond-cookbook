@@ -1,0 +1,26 @@
+meta {
+  name: POST /v1/billing/keys/rotate — Rotate API key and immediately revoke the previous key
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{BASE_URL}}/v1/billing/keys/rotate
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+}
+
+body:json {
+  {
+    "reason": "scheduled-quarterly-rotation"
+  }
+}
+
+docs {
+  Rotate API key and immediately revoke the previous key
+}

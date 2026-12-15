@@ -1,0 +1,36 @@
+meta {
+  name: POST /v1/openai/embeddings — Generate dense vector embeddings (text-embedding-3-small / text-embedding-3-large)
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{BASE_URL}}/v1/openai/embeddings
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "model": "text-embedding-3-small",
+    "transfer_consent": [
+      "openai"
+    ],
+    "input": [
+      "EU sovereign runtime PII redaction",
+      "Hybrid Ed25519 + ML-DSA-65 receipts"
+    ],
+    "dimensions": 512
+  }
+}
+
+docs {
+  Generate dense vector embeddings (text-embedding-3-small / text-embedding-3-large)
+}

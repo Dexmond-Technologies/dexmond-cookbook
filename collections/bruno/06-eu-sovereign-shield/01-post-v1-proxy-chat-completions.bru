@@ -1,0 +1,45 @@
+meta {
+  name: POST /v1/proxy/chat/completions — EU-resident zero-retention AI PII-redacting proxy for OpenAI, Anthropic, Gemini &...
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/v1/proxy/chat/completions
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-Upstream-Api-Key: {{OPENAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "stream": false,
+    "transfer_consent": [
+      "openai"
+    ],
+    "dlp_mode": "redact",
+    "restore_pii": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a concise EU enterprise assistant."
+      },
+      {
+        "role": "user",
+        "content": "Draft a short confirmation email for alice@acme.eu."
+      }
+    ]
+  }
+}
+
+docs {
+  EU-resident zero-retention AI PII-redacting proxy for OpenAI, Anthropic, Gemini & xAI (BYOK, JSON & stream:true SSE)
+}

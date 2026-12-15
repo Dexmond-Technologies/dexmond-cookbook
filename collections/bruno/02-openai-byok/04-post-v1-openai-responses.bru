@@ -1,0 +1,35 @@
+meta {
+  name: POST /v1/openai/responses — OpenAI Responses API (sync, SSE stream:true, async:true Dexmond job, or...
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{BASE_URL}}/v1/openai/responses
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "model": "gpt-6-luna",
+    "transfer_consent": [
+      "openai"
+    ],
+    "store": false,
+    "dlp_mode": "redact",
+    "restore_pii": true,
+    "input": "Classify the security severity of a PostgreSQL table with Row-Level Security disabled in two sentences."
+  }
+}
+
+docs {
+  OpenAI Responses API (sync, SSE stream:true, async:true Dexmond job, or background:true) with DLP, OWASP LLM01 pre-gate, structured outputs & built-in tools
+}

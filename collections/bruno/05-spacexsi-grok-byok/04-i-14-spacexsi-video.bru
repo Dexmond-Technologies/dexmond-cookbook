@@ -1,0 +1,42 @@
+meta {
+  name: I-14 (spacexsi-video) — SpaceXSI Video Generation (BYOK)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{BASE_URL}}/v1/execute
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-XAI-Key: {{XAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "service": "I-14",
+    "dry_run": true,
+    "params": {
+      "operation": "start",
+      "model": "grok-imagine-video-1.5",
+      "transfer_consent": [
+        "grok"
+      ],
+      "prompt": "Smooth aerial pan over a modern renewable-powered Nordic data center at dusk.",
+      "duration": 5,
+      "aspect_ratio": "16:9"
+    }
+  }
+}
+
+docs {
+  Direct Imagine video API. start, edit, and extend return an upstream request_id with completed false. operation status is the only call that can return a video URL, and only when SpaceXSI status is done. Default start model is grok-imagine-video-1.5. I-09 generate_clip is unchanged.
+
+  Tier: intermediate | Credits: 12 | Slug: spacexsi-video
+  Note: dry_run is true by default so you can verify payloads and credits before live upstream execution.
+}

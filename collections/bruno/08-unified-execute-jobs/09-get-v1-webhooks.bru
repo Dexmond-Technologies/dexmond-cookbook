@@ -1,0 +1,19 @@
+meta {
+  name: GET /v1/webhooks — List outbound webhooks owned by the authenticated tenant
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{BASE_URL}}/v1/webhooks
+  body: none
+  auth: none
+}
+
+headers {
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+}
+
+docs {
+  List outbound webhooks owned by the authenticated tenant
+}

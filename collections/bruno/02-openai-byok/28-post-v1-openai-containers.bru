@@ -1,0 +1,31 @@
+meta {
+  name: POST /v1/openai/containers — Create an OpenAI hosted Code Interpreter container
+  type: http
+  seq: 28
+}
+
+post {
+  url: {{BASE_URL}}/v1/openai/containers
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "transfer_consent": [
+      "openai"
+    ],
+    "name": "dexmond-code-interpreter-sandbox"
+  }
+}
+
+docs {
+  Create an OpenAI hosted Code Interpreter container
+}

@@ -1,0 +1,41 @@
+meta {
+  name: I-15 (spacexsi-stt) — SpaceXSI Speech to Text (BYOK)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{BASE_URL}}/v1/execute
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-XAI-Key: {{XAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "service": "I-15",
+    "dry_run": true,
+    "params": {
+      "model": "grok-voice-transcribe-2.0",
+      "transfer_consent": [
+        "grok"
+      ],
+      "language": "en",
+      "format": "json",
+      "audio_base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA="
+    }
+  }
+}
+
+docs {
+  Batch POST /v1/stt. Send a public https audio URL or audio_base64 up to 4 MB. Streaming audio is I-18 and is not sent through this JSON call.
+
+  Tier: intermediate | Credits: 6 | Slug: spacexsi-stt
+  Note: dry_run is true by default so you can verify payloads and credits before live upstream execution.
+}

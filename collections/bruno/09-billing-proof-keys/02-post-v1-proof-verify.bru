@@ -1,0 +1,30 @@
+meta {
+  name: POST /v1/proof/verify — Verify a dexmond-proof-v1 hybrid PQ receipt (offline-equivalent check)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{BASE_URL}}/v1/proof/verify
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "receipt": {
+      "schema": "dexmond-proof-v1",
+      "payload_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "ed25519_signature_b64": "<replace-with-ed25519-signature-b64>",
+      "mldsa65_signature_b64": "<replace-with-mldsa65-signature-b64>"
+    }
+  }
+}
+
+docs {
+  Verify a dexmond-proof-v1 hybrid PQ receipt (offline-equivalent check)
+}

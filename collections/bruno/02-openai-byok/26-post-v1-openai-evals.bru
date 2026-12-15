@@ -1,0 +1,43 @@
+meta {
+  name: POST /v1/openai/evals — Create an OpenAI evaluation suite
+  type: http
+  seq: 26
+}
+
+post {
+  url: {{BASE_URL}}/v1/openai/evals
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "transfer_consent": [
+      "openai"
+    ],
+    "name": "dlp-redaction-eval",
+    "data_source_config": {
+      "type": "custom",
+      "item_schema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "testing_criteria": []
+  }
+}
+
+docs {
+  Create an OpenAI evaluation suite
+}

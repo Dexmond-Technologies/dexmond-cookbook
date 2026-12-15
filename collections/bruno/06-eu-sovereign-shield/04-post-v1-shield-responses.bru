@@ -1,0 +1,35 @@
+meta {
+  name: POST /v1/shield/responses — EU Sovereign PII-Redacting Shield for OpenAI Responses API (enforces store:false,...
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{BASE_URL}}/v1/shield/responses
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "model": "gpt-6-luna",
+    "transfer_consent": [
+      "openai"
+    ],
+    "store": false,
+    "dlp_mode": "redact",
+    "restore_pii": true,
+    "input": "Draft a one-sentence confirmation for customer alice@acme.eu regarding invoice payout to IBAN IE29AIBK93115212345678."
+  }
+}
+
+docs {
+  EU Sovereign PII-Redacting Shield for OpenAI Responses API (enforces store:false, DataGuardian DLP, OWASP LLM01 guard, sync & SSE streaming)
+}

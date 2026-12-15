@@ -1,0 +1,20 @@
+meta {
+  name: GET /v1/openai/containers — List tenant-owned OpenAI hosted Code Interpreter containers
+  type: http
+  seq: 27
+}
+
+get {
+  url: {{BASE_URL}}/v1/openai/containers
+  body: none
+  auth: none
+}
+
+headers {
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+}
+
+docs {
+  List tenant-owned OpenAI hosted Code Interpreter containers
+}

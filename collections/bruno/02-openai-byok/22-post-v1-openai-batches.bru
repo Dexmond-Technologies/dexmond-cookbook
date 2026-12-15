@@ -1,0 +1,33 @@
+meta {
+  name: POST /v1/openai/batches — Create an OpenAI 24h async batch (requires X-Dexmond-Confirm-Action: true)
+  type: http
+  seq: 22
+}
+
+post {
+  url: {{BASE_URL}}/v1/openai/batches
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+  ~X-Dexmond-Confirm-Action: OPT_IN_AFTER_HUMAN_REVIEW
+}
+
+body:json {
+  {
+    "transfer_consent": [
+      "openai"
+    ],
+    "input_file_id": "file_example_id",
+    "endpoint": "/v1/responses"
+  }
+}
+
+docs {
+  Create an OpenAI 24h async batch (requires X-Dexmond-Confirm-Action: true)
+}

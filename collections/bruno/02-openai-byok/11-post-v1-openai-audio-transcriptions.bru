@@ -1,0 +1,35 @@
+meta {
+  name: POST /v1/openai/audio/transcriptions — Speech-to-text transcription (gpt-transcribe / gpt-4o-transcribe / whisper-1)
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{BASE_URL}}/v1/openai/audio/transcriptions
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "model": "gpt-4o-transcribe",
+    "transfer_consent": [
+      "openai"
+    ],
+    "filename": "sample.wav",
+    "mime_type": "audio/wav",
+    "language": "en",
+    "audio_b64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA="
+  }
+}
+
+docs {
+  Speech-to-text transcription (gpt-transcribe / gpt-4o-transcribe / whisper-1)
+}

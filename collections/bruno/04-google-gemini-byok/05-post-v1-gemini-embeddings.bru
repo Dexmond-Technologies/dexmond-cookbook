@@ -1,0 +1,37 @@
+meta {
+  name: POST /v1/gemini/embeddings — Google Gemini Vector Embeddings API (BYOK-only via X-Gemini-Key transmitted upstream...
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{BASE_URL}}/v1/gemini/embeddings
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-Gemini-Key: {{GEMINI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "model": "gemini-embedding-001",
+    "transfer_consent": [
+      "gemini"
+    ],
+    "texts": [
+      "EU sovereign runtime PII redaction before upstream LLM calls",
+      "Header-only BYOK transport with zero server-side key retention"
+    ],
+    "taskType": "RETRIEVAL_DOCUMENT",
+    "outputDimensionality": 768
+  }
+}
+
+docs {
+  Google Gemini Vector Embeddings API (BYOK-only via X-Gemini-Key transmitted upstream strictly via x-goog-api-key header, single embedContent or batchEmbedContents, meters I-30)
+}

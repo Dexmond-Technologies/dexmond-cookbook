@@ -1,0 +1,40 @@
+meta {
+  name: I-12 (spacexsi-x-search) — SpaceXSI X Search (BYOK)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{BASE_URL}}/v1/execute
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-XAI-Key: {{XAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "service": "I-12",
+    "dry_run": true,
+    "params": {
+      "model": "grok-4.7",
+      "transfer_consent": [
+        "grok"
+      ],
+      "prompt": "Summarize recent developer discussions on X about Model Context Protocol (MCP) tool pinning.",
+      "x_search": true
+    }
+  }
+}
+
+docs {
+  One BYOK Responses call with the x_search tool. Handles, date range, and image or video understanding are allowlisted. Posts and profiles are fetched on SpaceXSI and billed on the customer key. store is always false.
+
+  Tier: intermediate | Credits: 10 | Slug: spacexsi-x-search
+  Note: dry_run is true by default so you can verify payloads and credits before live upstream execution.
+}

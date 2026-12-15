@@ -1,0 +1,31 @@
+meta {
+  name: POST /v1/billing/keys — Create a scoped child API key sharing the tenant monthly credit pool (primary key only)
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{BASE_URL}}/v1/billing/keys
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+}
+
+body:json {
+  {
+    "label": "ci-readonly-runner",
+    "scopes": [
+      "B-01",
+      "B-06",
+      "B-14"
+    ]
+  }
+}
+
+docs {
+  Create a scoped child API key sharing the tenant monthly credit pool (primary key only)
+}

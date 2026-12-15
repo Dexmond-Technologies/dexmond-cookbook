@@ -1,0 +1,41 @@
+meta {
+  name: I-18 (spacexsi-stt-stream) — SpaceXSI Streaming Speech to Text Session (BYOK)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{BASE_URL}}/v1/execute
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-XAI-Key: {{XAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "service": "I-18",
+    "dry_run": true,
+    "params": {
+      "model": "grok-voice-transcribe-2.0",
+      "transfer_consent": [
+        "grok"
+      ],
+      "encoding": "pcm16",
+      "sample_rate": 16000,
+      "language": "en"
+    }
+  }
+}
+
+docs {
+  Validates the customer key and returns the official streaming STT websocket URL and query. The account key is not returned. The customer server opens the socket. Browser streaming is not offered because the official socket requires that key.
+
+  Tier: intermediate | Credits: 2 | Slug: spacexsi-stt-stream
+  Note: dry_run is true by default so you can verify payloads and credits before live upstream execution.
+}

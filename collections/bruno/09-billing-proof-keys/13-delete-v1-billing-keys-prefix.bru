@@ -1,0 +1,23 @@
+meta {
+  name: DELETE /v1/billing/keys/{prefix} — Immediately revoke a child API key owned by the authenticated tenant
+  type: http
+  seq: 13
+}
+
+delete {
+  url: {{BASE_URL}}/v1/billing/keys/:prefix
+  body: none
+  auth: none
+}
+
+params:path {
+  prefix: example_key_prefix
+}
+
+headers {
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+}
+
+docs {
+  Immediately revoke a child API key owned by the authenticated tenant
+}

@@ -22,3 +22,5 @@ jobs:
           node-version: '20'
       - name: Syntax-check all JS, Python & JSON recipes and run live --demo smoke tests
         run: node scripts/verify_cookbook.mjs
+      - name: Validate Postman v2.1, Insomnia v4 & Bruno API collections (coverage & secret scan)
+        run: node scripts/verify_collections.mjs

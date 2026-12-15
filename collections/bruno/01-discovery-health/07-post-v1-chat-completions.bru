@@ -1,0 +1,39 @@
+meta {
+  name: POST /v1/chat/completions — OpenAI-compatible Zero-Leak local AI chat completion with automatic DataGuardian DLP...
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{BASE_URL}}/v1/chat/completions
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "model": "dexmond-fast",
+    "max_tokens": 128,
+    "dexmond_dlp": "redact",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a concise EU security assistant."
+      },
+      {
+        "role": "user",
+        "content": "Explain zero-leak local AI inference in two sentences."
+      }
+    ]
+  }
+}
+
+docs {
+  OpenAI-compatible Zero-Leak local AI chat completion with automatic DataGuardian DLP shielding
+}

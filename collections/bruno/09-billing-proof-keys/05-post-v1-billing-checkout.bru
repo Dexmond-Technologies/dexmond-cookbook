@@ -1,0 +1,27 @@
+meta {
+  name: POST /v1/billing/checkout — Create Stripe Checkout session (gated by BILLING_CHECKOUT_ENABLED)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{BASE_URL}}/v1/billing/checkout
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "plan": "basic",
+    "success_url": "https://example.com/billing/success",
+    "cancel_url": "https://example.com/billing/cancel"
+  }
+}
+
+docs {
+  Create Stripe Checkout session (gated by BILLING_CHECKOUT_ENABLED)
+}

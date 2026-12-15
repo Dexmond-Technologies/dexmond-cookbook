@@ -1,0 +1,19 @@
+meta {
+  name: GET /v1/openai/models — Verified OpenAI model allowlist across modalities (and optional ?live=true upstream...
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{BASE_URL}}/v1/openai/models
+  body: none
+  auth: none
+}
+
+params:query {
+  ~live: true
+}
+
+docs {
+  Verified OpenAI model allowlist across modalities (and optional ?live=true upstream availability check)
+}

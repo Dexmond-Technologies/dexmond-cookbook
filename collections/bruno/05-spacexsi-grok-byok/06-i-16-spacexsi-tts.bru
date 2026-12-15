@@ -1,0 +1,38 @@
+meta {
+  name: I-16 (spacexsi-tts) — SpaceXSI Text to Speech (BYOK)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{BASE_URL}}/v1/execute
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-XAI-Key: {{XAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "service": "I-16",
+    "dry_run": true,
+    "params": {
+      "operation": "list_voices",
+      "transfer_consent": [
+        "grok"
+      ]
+    }
+  }
+}
+
+docs {
+  POST /v1/tts for up to 8000 characters, or operation list_voices. Audio comes back as base64. The character bill is on the customer key. Voice cloning is not proxied.
+
+  Tier: intermediate | Credits: 6 | Slug: spacexsi-tts
+  Note: dry_run is true by default so you can verify payloads and credits before live upstream execution.
+}

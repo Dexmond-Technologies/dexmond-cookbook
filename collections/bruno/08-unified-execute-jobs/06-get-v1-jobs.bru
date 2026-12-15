@@ -1,0 +1,19 @@
+meta {
+  name: GET /v1/jobs — List recent asynchronous jobs owned by the authenticated tenant
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{BASE_URL}}/v1/jobs
+  body: none
+  auth: none
+}
+
+headers {
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+}
+
+docs {
+  List recent asynchronous jobs owned by the authenticated tenant
+}

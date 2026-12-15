@@ -1,0 +1,20 @@
+meta {
+  name: GET /v1/openai/batches — List tenant-owned OpenAI async batches
+  type: http
+  seq: 21
+}
+
+get {
+  url: {{BASE_URL}}/v1/openai/batches
+  body: none
+  auth: none
+}
+
+headers {
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+}
+
+docs {
+  List tenant-owned OpenAI async batches
+}

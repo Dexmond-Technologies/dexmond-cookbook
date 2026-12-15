@@ -1,0 +1,20 @@
+meta {
+  name: GET /v1/openai/fine-tuning/jobs — List tenant-owned OpenAI fine-tuning jobs
+  type: http
+  seq: 23
+}
+
+get {
+  url: {{BASE_URL}}/v1/openai/fine-tuning/jobs
+  body: none
+  auth: none
+}
+
+headers {
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+}
+
+docs {
+  List tenant-owned OpenAI fine-tuning jobs
+}

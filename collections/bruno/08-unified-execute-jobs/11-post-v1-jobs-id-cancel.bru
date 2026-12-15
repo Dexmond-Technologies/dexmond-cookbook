@@ -1,0 +1,28 @@
+meta {
+  name: POST /v1/jobs/{id}/cancel — Cancel an in-flight or queued asynchronous job owned by the authenticated key and...
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{BASE_URL}}/v1/jobs/:id/cancel
+  body: json
+  auth: none
+}
+
+params:path {
+  id: job_example_id
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Cancel an in-flight or queued asynchronous job owned by the authenticated key and refund credits
+}

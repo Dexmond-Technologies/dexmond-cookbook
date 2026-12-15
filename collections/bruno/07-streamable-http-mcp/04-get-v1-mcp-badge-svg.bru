@@ -1,0 +1,19 @@
+meta {
+  name: GET /v1/mcp/badge.svg — Render a sandboxed SVG security trust badge for a signed MCP badge token
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{BASE_URL}}/v1/mcp/badge.svg?token=<signed-mcp-badge-token>
+  body: none
+  auth: none
+}
+
+params:query {
+  token: <signed-mcp-badge-token>
+}
+
+docs {
+  Render a sandboxed SVG security trust badge for a signed MCP badge token
+}

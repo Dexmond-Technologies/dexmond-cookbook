@@ -1,0 +1,36 @@
+meta {
+  name: POST /v1/gemini/generate — Google Gemini GenerateContent API (BYOK-only via X-Gemini-Key transmitted upstream...
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{BASE_URL}}/v1/gemini/generate
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-Gemini-Key: {{GEMINI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "model": "gemini-3.5-flash-lite",
+    "transfer_consent": [
+      "gemini"
+    ],
+    "maxOutputTokens": 256,
+    "dlp_mode": "redact",
+    "restore_pii": true,
+    "system": "You are a concise EU cloud security architect.",
+    "prompt": "Explain in two sentences why header-only API key transport prevents key leakage in access logs for alice@acme.eu."
+  }
+}
+
+docs {
+  Google Gemini GenerateContent API (BYOK-only via X-Gemini-Key transmitted upstream strictly via x-goog-api-key header, sync or stream:true SSE, meters I-29) with responseSchema, Google Search grounding, thinkingConfig, vision/audio inlineData, DataGuardian DLP & OWASP LLM01 pre-gate
+}

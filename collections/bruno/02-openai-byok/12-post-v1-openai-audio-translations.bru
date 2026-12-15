@@ -1,0 +1,34 @@
+meta {
+  name: POST /v1/openai/audio/translations — Translate audio to English text (whisper-1)
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{BASE_URL}}/v1/openai/audio/translations
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "model": "whisper-1",
+    "transfer_consent": [
+      "openai"
+    ],
+    "filename": "sample.wav",
+    "mime_type": "audio/wav",
+    "audio_b64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA="
+  }
+}
+
+docs {
+  Translate audio to English text (whisper-1)
+}

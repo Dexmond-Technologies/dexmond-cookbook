@@ -1,0 +1,34 @@
+meta {
+  name: POST /v1/openai/conversations — Create an explicit OpenAI Conversation thread (requires retention_consent:true)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{BASE_URL}}/v1/openai/conversations
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Dexmond-Key: {{DEXMOND_API_KEY}}
+  X-OpenAI-Key: {{OPENAI_API_KEY}}
+  ~X-Dexmond-Sign-Receipt: true
+}
+
+body:json {
+  {
+    "transfer_consent": [
+      "openai"
+    ],
+    "retention_consent": true,
+    "metadata": {
+      "purpose": "compliance-review-session"
+    }
+  }
+}
+
+docs {
+  Create an explicit OpenAI Conversation thread (requires retention_consent:true)
+}
