@@ -616,7 +616,7 @@
           "response": []
         },
         {
-          "name": "POST /v1/openai/images/generations — Generate images via OpenAI Images API (gpt-image-2 / gpt-image-1-mini) with DLP...",
+          "name": "POST /v1/openai/images/generations — Generate images via OpenAI Images API (gpt-image-2.6-flare / gpt-image-2.6-sunburst / gpt-image-2) with DLP...",
           "request": {
             "method": "POST",
             "header": [
@@ -658,7 +658,7 @@
                 "generations"
               ]
             },
-            "description": "Generate images via OpenAI Images API (gpt-image-2 / gpt-image-1-mini) with DLP prompt pre-scan",
+            "description": "Generate images via OpenAI Images API (gpt-image-2.6-flare / gpt-image-2.6-sunburst / gpt-image-2) with DLP prompt pre-scan",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"model\": \"gpt-image-2.6-flare\",\n  \"transfer_consent\": [\n    \"openai\"\n  ],\n  \"prompt\": \"Clean minimalist architectural diagram of an EU-resident AI security proxy.\",\n  \"size\": \"1024x1024\",\n  \"quality\": \"medium\",\n  \"n\": 1\n}",
@@ -4750,7 +4750,7 @@
                     "execute"
                   ]
                 },
-                "description": "First-class OpenAI Responses API adapter supporting text, reasoning (gpt-6.3-astra/gpt-6.2-sol/gpt-6.1-terra/gpt-6-luna/gpt-5.6-terra/gpt-5.5/gpt-5.4/o4-mini), structured JSON Schema outputs, multimodal image/audio inputs, SSE streaming (/v1/openai/responses), background async jobs, and built-in tools (web_search, file_search, code_interpreter, remote mcp, image_generation, approval-gated computer_use_preview, function calling). Default store:false with DataGuardian DLP and OWASP LLM01 pre-gate.\n\nService ID: I-21 | Slug: openai-responses | Tier: intermediate | Credits: 10",
+                "description": "First-class OpenAI Responses API adapter supporting text, reasoning (gpt-6.3-astra/gpt-6.2-sol/gpt-6.1-terra/gpt-6-luna/gpt-5.6-terra/gpt-5.5/gpt-5.4), structured JSON Schema outputs, multimodal image/audio inputs, SSE streaming (/v1/openai/responses), background async jobs, and built-in tools (web_search, file_search, code_interpreter, remote mcp, image_generation, approval-gated computer_use_preview, function calling). Default store:false with DataGuardian DLP and OWASP LLM01 pre-gate.\n\nService ID: I-21 | Slug: openai-responses | Tier: intermediate | Credits: 10",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"service\": \"I-21\",\n  \"dry_run\": true,\n  \"params\": {\n    \"operation\": \"create\",\n    \"model\": \"gpt-6-luna\",\n    \"transfer_consent\": [\n      \"openai\"\n    ],\n    \"store\": false,\n    \"dlp_mode\": \"redact\",\n    \"restore_pii\": true,\n    \"prompt\": \"Explain EU-resident zero-retention DLP redaction for AI prompts in two sentences.\"\n  }\n}",
@@ -4797,7 +4797,7 @@
                     "execute"
                   ]
                 },
-                "description": "OpenAI Images API generations and edits (gpt-image-2.6-flare / gpt-image-2.5-sunburst / gpt-image-2 / gpt-image-1-mini) with DataGuardian DLP prompt pre-scanning, strict size/quality/format validation, BYOK or managed secret-store credentials, and multi-unit upstream cost tracking.\n\nService ID: I-22 | Slug: openai-images | Tier: intermediate | Credits: 15",
+                "description": "OpenAI Images API generations and edits (gpt-image-2.6-flare / gpt-image-2.6-sunburst / gpt-image-2.5-sunburst / gpt-image-2) with DataGuardian DLP prompt pre-scanning, strict size/quality/format validation, BYOK or managed secret-store credentials, and multi-unit upstream cost tracking.\n\nService ID: I-22 | Slug: openai-images | Tier: intermediate | Credits: 15",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"service\": \"I-22\",\n  \"dry_run\": true,\n  \"params\": {\n    \"operation\": \"generate\",\n    \"model\": \"gpt-image-2.6-flare\",\n    \"transfer_consent\": [\n      \"openai\"\n    ],\n    \"prompt\": \"Clean technical isometric diagram of a zero-trust API gateway in Dublin and Stockholm.\",\n    \"size\": \"1024x1024\",\n    \"quality\": \"medium\",\n    \"n\": 1\n  }\n}",
