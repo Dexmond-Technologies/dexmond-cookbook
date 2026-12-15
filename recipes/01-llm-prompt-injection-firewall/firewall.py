@@ -13,7 +13,7 @@ from shared.dexmond import call_dexmond  # noqa: E402
 def guard_prompt(text: str, *, demo: bool = False) -> dict:
     guard = call_dexmond("shield", "prompt_guard", {"text": text}, demo=demo)["data"]
     dlp = call_dexmond("shield", "dlp_scan", {"text": text, "redact": True}, demo=demo)["data"]
-    blocked = (guard.get("risk_score") or 0) >= 60
+    blocked = guard.get("verdict") == "blocked" or (guard.get("risk_score") or 0) >= 45
     return {
         "allowed": not blocked,
         "risk_score": guard.get("risk_score"),

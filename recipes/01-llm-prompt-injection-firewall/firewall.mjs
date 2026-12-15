@@ -11,7 +11,7 @@ async function guardPrompt(text) {
     callDexmond('shield', 'prompt_guard', { text }, { demo }),
     callDexmond('shield', 'dlp_scan', { text, redact: true }, { demo }),
   ]);
-  const blocked = (guard.data?.risk_score || 0) >= 60;
+  const blocked = guard.data?.verdict === 'blocked' || (guard.data?.risk_score || 0) >= 45;
   return {
     allowed: !blocked,
     prompt_guard: {
