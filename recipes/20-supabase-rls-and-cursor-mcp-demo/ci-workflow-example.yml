@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: Dexmond-Technologies/dexmond-gate-action@v1 # pin to release commit SHA in production
+      - uses: Dexmond-Technologies/dexmond-gate-action@43fdbab638bd64f31241fccd28c3f5ed5a80b142 # v1
         with:
           # Works out of the box in zero-key demo_mode, or set DEXMOND_API_KEY secret for full plans
           demo_mode: "true"
@@ -24,7 +24,7 @@ jobs:
           sarif_output: "dexmond-gate.sarif"
           github_token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_findings: "true"
-      - uses: github/codeql-action/upload-sarif@2d92b76c45b91eb80fc44c74ce3fce0ee94e8f9d # v3
+      - uses: github/codeql-action/upload-sarif@107d1bed955603d0450c957e04541fd3660ec063 # v3
         if: always()
         with:
           sarif_file: dexmond-gate.sarif
@@ -34,14 +34,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: Dexmond-Technologies/mcp-audit-action@v1 # pin to release commit SHA in production
+      - uses: Dexmond-Technologies/mcp-audit-action@47231dc3651075e0f1042d064ba301de9f42f73d # v1
         with:
           scan_dir: "."
           lockfile: "mcp-lock.json"
           fail_on: "high"
           sarif_output: "mcp-audit.sarif"
           github_token: ${{ secrets.GITHUB_TOKEN }}
-      - uses: github/codeql-action/upload-sarif@2d92b76c45b91eb80fc44c74ce3fce0ee94e8f9d # v3
+      - uses: github/codeql-action/upload-sarif@107d1bed955603d0450c957e04541fd3660ec063 # v3
         if: always()
         with:
           sarif_file: mcp-audit.sarif

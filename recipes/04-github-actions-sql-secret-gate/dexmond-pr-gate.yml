@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: Dexmond-Technologies/dexmond-gate-action@v1 # pin to release commit SHA in production
+      - uses: Dexmond-Technologies/dexmond-gate-action@43fdbab638bd64f31241fccd28c3f5ed5a80b142 # v1
         with:
           api-key: ${{ secrets.DEXMOND_API_KEY }}
           mode: 'both'
