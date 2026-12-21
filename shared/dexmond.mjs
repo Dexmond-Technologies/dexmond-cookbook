@@ -4,8 +4,20 @@
  */
 import crypto from 'node:crypto';
 
-export const COMMERCE_URL = process.env.DEXMOND_API_URL || 'https://dexmond.com/api/v1/commerce.php';
-export const DEMO_URL = process.env.DEXMOND_DEMO_URL || 'https://dexmond.com/api/demo.php';
+export const COMMERCE_URL = validateHttpsUrl(process.env.DEXMOND_API_URL || 'https://dexmond.com/api/v1/commerce.php');
+export const DEMO_URL = validateHttpsUrl(process.env.DEXMOND_DEMO_URL || 'https://dexmond.com/api/demo.php');
+
+export function validateHttpsUrl(rawUrl, { allowLoopbackHttp = false } = {}) {
+  const u = new URL(String(rawUrl || '').trim());
+  const host = u.hostname.toLowerCase();
+  const isLoopback = host === '127.0.0.1' || host === 'localhost' || host === '::1' || host === '[::1]';
+  if (u.username || u.password) {
+    throw new Error('Embedded credentials in URL are forbidden.');
+  }
+  if (u.protocol === 'https:') return u.toString().replace(/\/+$/, '');
+  if (allowLoopbackHttp && u.protocol === 'http:' && isLoopback) return u.toString().replace(/\/+$/, '');
+  throw new Error(`Insecure URL scheme "${u.protocol}" rejected; use https://.`);
+}
 
 export async function callDexmond(service, operation, payload = {}, opts = {}) {
   const apiKey = (opts.apiKey || process.env.DEXMOND_API_KEY || '').trim();
@@ -14,6 +26,7 @@ export async function callDexmond(service, operation, payload = {}, opts = {}) {
   if (useDemo) {
     const res = await fetch(DEMO_URL, {
       method: 'POST',
+      redirect: 'error',
       headers: { 'Content-Type': 'application/json', 'User-Agent': 'dexmond-cookbook/1.0' },
       body: JSON.stringify({ demo: `${service}.${operation}`, input: payload }),
     });
@@ -33,6 +46,7 @@ export async function callDexmond(service, operation, payload = {}, opts = {}) {
   const idemKey = opts.idempotencyKey || `cb_${crypto.randomBytes(8).toString('hex')}`;
   const res = await fetch(COMMERCE_URL, {
     method: 'POST',
+    redirect: 'error',
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${apiKey}`,
