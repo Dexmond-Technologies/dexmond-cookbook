@@ -15,7 +15,7 @@ Deterministic, zero-dependency multi-cloud Terraform (`.tf` & `.tf.json`) securi
 | [`terraform-sample/gcp.tf.json`](terraform-sample/gcp.tf.json) | Synthetic GCP Terraform JSON configuration (`.tf.json`) covering Compute Firewall, Cloud Storage public binding, and Cloud SQL |
 | [`scan_terraform.mjs`](scan_terraform.mjs) | Zero-dependency Node.js 24 runnable script: safely loads `terraform-sample/*` (refuses symlinks), calls `POST /v1/cloudcut/terraform/scan` (`sign_receipt: true`), retrieves `GET /v1/cloudcut/scans/:scanId`, and verifies the ML-DSA-65 receipt via `POST /v1/proof/verify` |
 | [`scan_terraform.py`](scan_terraform.py) | Zero-dependency Python 3 (`urllib.request`) runnable script with identical functionality |
-| [`cloudcut-pr-gate.yml`](cloudcut-pr-gate.yml) | Drop-in GitHub Actions PR workflow using `Dexmond-Technologies/dexmond-cloudcut-gate@v1` with `severity_threshold: high`, `baseline_file`, `fail_on_new_only: true`, and SARIF 2.1.0 upload |
+| [`cloudcut-pr-gate.yml`](cloudcut-pr-gate.yml) | Drop-in GitHub Actions PR workflow using `Dexmond-Technologies/dexmond-cloudcut-gate@b06604e63f0db945900ced523d98ae18e36f4996` (`v1.0.1`) with `severity_threshold: high`, `baseline_file`, `fail_on_new_only: true`, and SARIF 2.1.0 upload |
 
 ---
 
@@ -142,7 +142,7 @@ curl -sS -X POST https://api.dexmond.com/mcp \
 
 Copy [`cloudcut-pr-gate.yml`](cloudcut-pr-gate.yml) into `.github/workflows/cloudcut-pr-gate.yml` to block PRs on active attack paths or **newly introduced** high/critical Terraform findings relative to a committed `.cloudcut-baseline.json` file, while uploading SARIF 2.1.0 diagnostics to **GitHub Security -> Code Scanning**:
 
-- **Action:** `Dexmond-Technologies/dexmond-cloudcut-gate@v1`
+- **Action:** `Dexmond-Technologies/dexmond-cloudcut-gate@b06604e63f0db945900ced523d98ae18e36f4996` (`v1.0.1`)
 - **PR regression diffing:** `severity_threshold: 'high'`, `baseline_file: '.cloudcut-baseline.json'`, `fail_on_new_only: 'true'`
-- **SARIF upload:** `github/codeql-action/upload-sarif@v3`
+- **SARIF upload:** `github/codeql-action/upload-sarif@107d1bed955603d0450c957e04541fd3660ec063` (`v3`)
 - **Zero-key offline mode:** Omit `api_key` to run the local deterministic CloudCut v2 engine without outbound network calls; provide `secrets.DEXMOND_API_KEY` to use hosted `/v1/cloudcut/terraform/scan` with signed FIPS-204 ML-DSA-65 receipts.
